@@ -1,3 +1,30 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Bikash Sapkota</title><meta name="description" content="Contact from the mobile engineering portfolio of Bikash Sapkota."><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css"><script src="/pages.js" defer></script><script src="/cursor.js" defer></script><script src="/navigation.js" defer></script></head>
-<body class="inner-page contact-page"><header><a class="brand metal" href="/" aria-label="Bikash Sapkota home">BS</a><nav aria-label="Primary"><a href="/">Home</a><a href="/projects/">Projects</a><a href="/story/">Story</a><a href="/skills/">Skills</a><a href="/contact/" class="active" aria-current="page">Contact</a></nav></header><main class="page-body" id="main"><div class="split contact-layout"><div><div class="page-heading"><h1 class="page-title"><span class="metal silver">Contact</span> <span class="metal">Me</span></h1><p class="lead"><strong>Feel free to reach out!</strong> I’m always open to discussing new opportunities, collaborations, or just saying hello.</p></div><div class="social-grid"><a href="mailto:bikashs.work@gmail.com"><img src="/art/email.webp" alt="Email"></a><a href="https://www.linkedin.com/in/bikash-s-b18308450" target="_blank" rel="noopener"><img src="/art/linkedin.webp" alt="LinkedIn"></a><a href="https://github.com/bikash-sap-work" target="_blank" rel="noopener"><img src="/art/github.webp" alt="GitHub"></a><a href="tel:+14844145055"><img src="/art/phone.webp" alt="Phone"></a><a href="https://wa.me/14844145055" target="_blank" rel="noopener"><img src="/art/whatsapp.webp" alt="WhatsApp"></a><a href="https://t.me/vin_poo" target="_blank" rel="noopener"><img src="/art/telegram.webp" alt="Telegram"></a></div></div><section class="gold-card message-card"><h2>Send a Message</h2><p>Have a project in mind or just want to say hi? Prepare a message below.</p><form id="contact-form"><div class="form-pair"><label><span>Your Name</span><input name="name" autocomplete="name" placeholder="Your Name" required></label><label><span>Your Email</span><input type="email" name="email" autocomplete="email" placeholder="Your Email" required></label></div><label><span>Your Message</span><textarea name="message" placeholder="Your Message…" rows="5" required></textarea></label><button type="submit">➤ &nbsp; Open Email Draft</button><p class="form-note">Review and send the draft in your email app.</p></form></section></div></main></body></html>
+<body class="inner-page contact-page">
+<div class="page-loading" role="status" aria-label="Loading page"><div class="loading-emblem" aria-hidden="true"><span class="metal loading-monogram">BS</span></div></div>
+<script>
+  {
+    const indicator = document.querySelector('.page-loading');
+    const root = document.documentElement;
+    root.classList.add('is-page-loading');
+    const finishLoading = async () => {
+      try {
+        await window.portfolioPhoneReady;
+      } finally {
+        root.classList.remove('is-page-loading');
+        indicator.remove();
+      }
+    };
+    if (document.readyState === 'complete') finishLoading();
+    else window.addEventListener('load', finishLoading, { once: true });
+  }
+</script>
+<header><a class="brand metal" href="/" aria-label="Bikash Sapkota home">BS</a><nav aria-label="Primary"><a href="/">Home</a><a href="/projects/">Projects</a><a href="/story/">Story</a><a href="/skills/">Skills</a><a href="/contact/" class="active" aria-current="page">Contact</a></nav></header><main class="page-body" id="main"><div class="contact-layout"><div><div class="page-heading"><h1 class="page-title"><span class="metal silver">Contact</span> <span class="metal">Me</span></h1><p class="lead"><strong>Feel free to reach out!</strong> I’m always open to discussing new opportunities, collaborations, or just saying hello.</p></div><button type="button" class="email-copy" aria-label="Copy bikashs.work@gmail.com">
+  <span class="email-address">bikashs.work@gmail.com</span>
+  <span class="email-copy-action" aria-hidden="true">
+    <svg class="email-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" stroke-linecap="round"/></svg>
+    <svg class="email-copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+  </span>
+</button>
+<p class="email-copy-status" role="status"></p>
+<div class="social-grid"><a href="https://www.linkedin.com/in/bikash-s-b18308450" target="_blank" rel="noopener"><img src="/art/linkedin.webp" alt="LinkedIn"></a><a href="https://github.com/bikash-sap-work" target="_blank" rel="noopener"><img src="/art/github.webp" alt="GitHub"></a><a href="tel:+14844145055"><img src="/art/phone.webp" alt="Phone"></a></div></div></div></main></body></html>

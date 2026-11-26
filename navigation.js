@@ -15,14 +15,20 @@ for (const link of document.querySelectorAll('nav a[href], .actions a[href]')) {
   link.addEventListener('focus', warm, { once: true });
 }
 
+const compactNavigation = matchMedia('(max-width: 760px)');
+const landingHeader = document.querySelector('.landing-header');
 const sectionLinks = [...document.querySelectorAll('nav a[href^="#"]')];
 if (sectionLinks.length) {
   const targets = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
   let queued = false;
   function syncSections() {
     queued = false;
-    const marker = innerHeight * .5;
-    const current = targets.findLastIndex(section => section && section.getBoundingClientRect().top <= marker);
+    const marker = compactNavigation.matches
+      ? (landingHeader?.getBoundingClientRect().bottom ?? 0) + 24
+      : innerHeight * .5;
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const current = atEnd ? targets.length - 1
+      : targets.findLastIndex(section => section && section.getBoundingClientRect().top <= marker);
     sectionLinks.forEach((link, index) => {
       const active = index === Math.max(0, current);
       link.classList.toggle('active', active);
@@ -69,7 +75,10 @@ if (landing) {
     const start = scrollY;
     const bounds = target.getBoundingClientRect();
     const maximum = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    const end = Math.min(maximum, Math.max(0, start + bounds.top + (bounds.height - innerHeight) / 2));
+    const offset = compactNavigation.matches
+      ? -(landingHeader?.getBoundingClientRect().bottom ?? 0) - 12
+      : (bounds.height - innerHeight) / 2;
+    const end = Math.min(maximum, Math.max(0, start + bounds.top + offset));
     const distance = end - start;
     const duration = Math.min(940, Math.max(420, 320 + Math.sqrt(Math.abs(distance)) * 10));
     const began = performance.now();
@@ -96,8 +105,7 @@ if (landing) {
     ['.project-grid > article', { from: 'translateY(22px) scale(.975)', duration: 580 }],
     ['.experience-panel, .education-panel', { from: 'translateY(24px)', duration: 610 }],
     ['.skills-grid > article, .service-grid > article', { from: 'translateY(15px)', duration: 470 }],
-    ['.credentials img', { from: 'scale(.88)', duration: 440 }],
-    ['.message-card', { from: 'translateY(16px)', duration: 520 }]
+    ['.credentials img', { from: 'scale(.88)', duration: 440 }]
   ]);
   const presets = new WeakMap();
   const reveal = new IntersectionObserver(entries => {

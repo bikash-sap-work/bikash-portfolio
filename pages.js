@@ -1,22 +1,21 @@
-const form = document.querySelector('#contact-form');
-form?.addEventListener('submit', event => {
-  event.preventDefault();
-  const fields = new FormData(form);
-  const body = `${fields.get('message')}\n\n${fields.get('name')}\n${fields.get('email')}`;
-  location.href = `mailto:bikashs.work@gmail.com?subject=${encodeURIComponent('Portfolio inquiry')}&body=${encodeURIComponent(body)}`;
-});
+const compactLayout = matchMedia('(max-width: 760px)');
 
 const projectBrowser = document.querySelector('[data-project-browser]');
 if (projectBrowser) {
   const viewport = projectBrowser.querySelector('.case-viewport');
   const track = projectBrowser.querySelector('.case-track');
   const originals = [...track.children];
-  const copies = originals.map(slot => slot.cloneNode(true));
+  const copies = originals.map(slot => {
+    const copy = slot.cloneNode(true);
+    copy.classList.add('case-copy');
+    return copy;
+  });
   track.append(...copies);
   const dialog = projectBrowser.querySelector('.case-dialog');
   const title = dialog.querySelector('#project-case-title');
   const content = dialog.querySelector('.case-detail-content');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const finePointer = matchMedia('(pointer: fine)');
   const hover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
   let activeCard;
   const defaultSpeed = .054;
@@ -52,7 +51,7 @@ if (projectBrowser) {
       moveBy(applied - stepAnimation.applied);
       stepAnimation.applied = applied;
       if (progress === 1) stepAnimation = null;
-    } else if (motion.matches && !gesture && !previewedCard && !dialog.open &&
+    } else if (!compactLayout.matches && finePointer.matches && motion.matches && !gesture && !previewedCard && !dialog.open &&
         !viewport.querySelector(':focus-visible')) {
       moveBy(elapsed * speed);
       speed += (direction * defaultSpeed - speed) * (1 - Math.exp(-elapsed / 760));
@@ -62,7 +61,7 @@ if (projectBrowser) {
 
   viewport.addEventListener('dragstart', event => event.preventDefault());
   viewport.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (compactLayout.matches || !event.isPrimary || event.button !== 0) return;
     stepAnimation = null;
     blockClick = false;
     gesture = { id: event.pointerId, x: event.clientX, start: event.clientX,
@@ -76,7 +75,7 @@ if (projectBrowser) {
       gesture.dragging = true;
       closePreview();
     }
-    const delta = gesture.x - event.clientX;
+    const delta = (gesture.x - event.clientX) / (viewport.currentCSSZoom ?? 1);
     if (!delta) return;
     const duration = Math.max(8, event.timeStamp - gesture.time);
     gesture.velocity = delta / duration;
@@ -111,6 +110,13 @@ if (projectBrowser) {
     button.addEventListener('click', () => {
       closePreview();
       const step = originals[1].offsetLeft - originals[0].offsetLeft;
+      if (compactLayout.matches && step) {
+        const current = Math.round(viewport.scrollLeft / step);
+        const next = (current + Number(button.dataset.step) + originals.length) % originals.length;
+        const wraps = Math.abs(current - next) > 1;
+        viewport.scrollTo({ left: next * step, behavior: motion.matches && !wraps ? 'smooth' : 'instant' });
+        return;
+      }
       if (!step) return;
       const delta = Number(button.dataset.step) * step;
       speed = direction * defaultSpeed;
@@ -164,10 +170,10 @@ if (projectBrowser) {
     const inline = card.querySelector('.case-inline');
     inline.firstElementChild.append(card.querySelector('template').content.cloneNode(true));
     readMore.addEventListener('pointerenter', event => {
-      if (!hover.matches || event.pointerType !== 'mouse' || dialog.open || gesture) return;
+      if (compactLayout.matches || !hover.matches || event.pointerType !== 'mouse' || dialog.open || gesture) return;
       const bounds = viewport.getBoundingClientRect();
       const box = slot.getBoundingClientRect();
-      const gap = parseFloat(getComputedStyle(track).columnGap);
+      const gap = parseFloat(getComputedStyle(track).columnGap) * (track.currentCSSZoom ?? 1);
       const width = box.width + gap;
       const direction = box.right + width <= bounds.right + 1 ? 'right' :
         box.left - width >= bounds.left - 1 ? 'left' : 'inside';
@@ -184,6 +190,12 @@ if (projectBrowser) {
   }
   addEventListener('resize', closePreview);
   hover.addEventListener('change', closePreview);
+  compactLayout.addEventListener('change', () => {
+    stepAnimation = null;
+    gesture = undefined;
+    position = 0;
+    viewport.scrollLeft = 0;
+  });
   projectBrowser.addEventListener('click', event => {
     const button = event.target.closest('.case-more');
     if (!button || dialog.open || (event.detail && previewedCard === button.closest('.case-card'))) return;
@@ -224,8 +236,9 @@ document.addEventListener('click', event => {
   const echo = document.createElement('span');
   echo.className = 'background-cursor-echo';
   echo.setAttribute('aria-hidden', 'true');
-  echo.style.left = event.clientX + 'px';
-  echo.style.top = event.clientY + 'px';
+  const scale = document.body.currentCSSZoom ?? 1;
+  echo.style.left = event.clientX / scale + 'px';
+  echo.style.top = event.clientY / scale + 'px';
   if (backgroundEffects.size >= 6) {
     const oldest = backgroundEffects.values().next().value;
     oldest.remove();
@@ -252,10 +265,10 @@ for (const card of document.querySelectorAll('.experience-panel')) {
   }
 
   card.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') hoverTimer = setTimeout(() => setExpanded(true), 500);
+    if (!compactLayout.matches && event.pointerType === 'mouse') hoverTimer = setTimeout(() => setExpanded(true), 500);
   });
   card.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (compactLayout.matches || event.pointerType !== 'mouse') return;
     clearTimeout(hoverTimer);
     setExpanded(false);
   });
@@ -295,10 +308,10 @@ for (const group of document.querySelectorAll('.certification-group')) {
   }
 
   toggle.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse') setExpanded(true);
+    if (!compactLayout.matches && event.pointerType === 'mouse') setExpanded(true);
   });
   group.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && !pinned) setExpanded(false);
+    if (!compactLayout.matches && event.pointerType === 'mouse' && !pinned) setExpanded(false);
   });
   toggle.addEventListener('click', () => {
     pinned = !pinned;
@@ -309,5 +322,36 @@ for (const group of document.querySelectorAll('.certification-group')) {
     pinned = false;
     setExpanded(false);
     toggle.focus();
+  });
+}
+
+const emailCopy = document.querySelector('.email-copy');
+if (emailCopy) {
+  const address = emailCopy.querySelector('.email-address');
+  const status = document.querySelector('.email-copy-status');
+  let resetCopyLabel;
+
+  emailCopy.addEventListener('click', async () => {
+    clearTimeout(resetCopyLabel);
+    emailCopy.removeAttribute('data-copied');
+    status.textContent = '';
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      emailCopy.setAttribute('data-copied', '');
+      status.textContent = 'Email address copied.';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(address);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      status.textContent = 'Clipboard unavailable. Select and copy the email address manually.';
+    }
+    resetCopyLabel = setTimeout(() => {
+      emailCopy.removeAttribute('data-copied');
+      status.textContent = '';
+    }, 4000);
   });
 }

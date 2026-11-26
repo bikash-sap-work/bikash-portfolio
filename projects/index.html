@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects | Bikash Sapkota</title><meta name="description" content="Projects from the mobile engineering portfolio of Bikash Sapkota."><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pages.css"><script src="/pages.js" defer></script><script src="/cursor.js" defer></script><script src="/navigation.js" defer></script></head>
-<body class="inner-page projects-page"><header><a class="brand metal" href="/" aria-label="Bikash Sapkota home">BS</a><nav aria-label="Primary"><a href="/">Home</a><a href="/projects/" class="active" aria-current="page">Projects</a><a href="/story/">Story</a><a href="/skills/">Skills</a><a href="/contact/">Contact</a></nav></header><main class="page-body" id="main"><div class="page-heading"><h1 class="page-title"><span class="metal silver">Featured</span> <span class="metal">Projects</span></h1></div><div class="project-browser" data-project-browser>
+<body class="inner-page projects-page">
+<div class="page-loading" role="status" aria-label="Loading page"><div class="loading-emblem" aria-hidden="true"><span class="metal loading-monogram">BS</span></div></div>
+<script>
+  {
+    const indicator = document.querySelector('.page-loading');
+    const root = document.documentElement;
+    root.classList.add('is-page-loading');
+    const finishLoading = async () => {
+      try {
+        await window.portfolioPhoneReady;
+      } finally {
+        root.classList.remove('is-page-loading');
+        indicator.remove();
+      }
+    };
+    if (document.readyState === 'complete') finishLoading();
+    else window.addEventListener('load', finishLoading, { once: true });
+  }
+</script>
+<header><a class="brand metal" href="/" aria-label="Bikash Sapkota home">BS</a><nav aria-label="Primary"><a href="/">Home</a><a href="/projects/" class="active" aria-current="page">Projects</a><a href="/story/">Story</a><a href="/skills/">Skills</a><a href="/contact/">Contact</a></nav></header><main class="page-body" id="main"><div class="page-heading"><h1 class="page-title"><span class="metal silver">Featured</span> <span class="metal">Projects</span></h1></div><div class="project-browser" data-project-browser>
 <button class="case-arrow" type="button" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path class="case-arrow-trail" d="M2 12h5m3 0h4"/><path d="M16 12h13m-8-8 8 8-8 8"/></svg></button>
 <div class="case-viewport" role="region" aria-label="Project carousel" tabindex="0">
 <div class="case-track">
@@ -111,7 +130,7 @@
 <div class="case-slot">
 <article class="gold-card project case-card">
   <div class="case-front">
-  <div class="case-screen"><img class="case-dashboard" src="/art/dashboard-edbreak.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="case-screen case-screen-fit"><img class="case-dashboard" src="/art/dashboard-edbreak.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="case-preview">
   <div class="case-summary">
     <h3><img class="case-art" src="/art/project-edbreak.webp" alt="" decoding="async" loading="lazy"><span>EdBreak</span></h3>
@@ -153,7 +172,7 @@
 <div class="case-slot">
 <article class="gold-card project case-card">
   <div class="case-front">
-  <div class="case-screen"><img class="case-dashboard" src="/art/dashboard-big-game.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="case-screen case-screen-fit"><img class="case-dashboard" src="/art/dashboard-big-game.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="case-preview">
   <div class="case-summary">
     <h3><img class="case-art" src="/art/project-big-game.webp" alt="" decoding="async" loading="lazy"><span>Big Game</span></h3>

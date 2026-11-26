@@ -304,6 +304,7 @@ function animatePhone(render) {
   const up = axes.ArrowRight;
   const roll = new THREE.Vector3(0, 0, 1);
   let drag;
+  let resumeSpinAt = 0;
   let elapsed = 0;
   let last = performance.now();
 
@@ -333,13 +334,21 @@ function animatePhone(render) {
       if (drag?.id === event.pointerId) drag = null;
     });
   }
+  function rotatePhone(axis, rollOnly = false) {
+    const sign = ['ArrowRight', 'ArrowDown'].includes(axis) ? 1 : -1;
+    change.setFromAxisAngle(rollOnly ? roll : axes[axis], rollOnly ? -.22 * sign : .22);
+    target.premultiply(change).normalize();
+    resumeSpinAt = performance.now() + 2800;
+  }
+
   mount.addEventListener('keydown', event => {
     if (!Object.hasOwn(axes, event.key)) return;
     event.preventDefault();
-    const sign = ['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1;
-    change.setFromAxisAngle(event.shiftKey ? roll : axes[event.key], event.shiftKey ? -.22 * sign : .22);
-    target.premultiply(change).normalize();
+    rotatePhone(event.key, event.shiftKey);
   });
+  for (const button of document.querySelectorAll('[data-phone-axis]')) {
+    button.addEventListener('click', () => rotatePhone(button.dataset.phoneAxis));
+  }
 
   let visible = true;
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(mount);
@@ -348,7 +357,7 @@ function animatePhone(render) {
     const dt = Math.min((now - last) / 1000, .05);
     last = now;
     if (!visible || document.hidden) return;
-    if (!reducedMotion.matches && !drag) {
+    if (!reducedMotion.matches && !drag && now >= resumeSpinAt) {
       elapsed += dt;
       target.multiply(change.setFromAxisAngle(up, dt * .27)).normalize();
     }
@@ -409,16 +418,17 @@ function createPhoneScreen() {
     const trimTop = hasFurBabyHeader(image) ? Math.round(image.naturalHeight * .055) : 0;
     const contentHeight = image.naturalHeight - trimTop;
     const statusHeight = trimTop ? 64 : 0;
-    const scale = image.src.endsWith('/dashboard-edbreak.webp')
-      ? width / image.naturalWidth
-      : Math.max(width / image.naturalWidth, (height - statusHeight) / contentHeight);
-    const w = image.naturalWidth * scale;
+    // Fit EdBreak to both dimensions so the wider Education panel stays in view.
+    const fitEdBreak = image.src.endsWith('/dashboard-edbreak.webp');
+    const scale = Math.max(width / image.naturalWidth, (height - statusHeight) / contentHeight);
+    const w = fitEdBreak ? width : image.naturalWidth * scale;
+    const h = fitEdBreak ? height : contentHeight * scale;
     if (trimTop) {
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, width, statusHeight);
     }
     ctx.drawImage(image, 0, trimTop, image.naturalWidth, contentHeight,
-      (width - w) / 2, statusHeight, w, contentHeight * scale);
+      (width - w) / 2, statusHeight, w, h);
   }
 
   function update(now) {

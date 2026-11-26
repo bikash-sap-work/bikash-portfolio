@@ -31,14 +31,15 @@ document.addEventListener('pointermove', event => {
     clearTrail();
     return;
   }
+  const scale = document.body.currentCSSZoom ?? 1;
+  const point = { x: event.clientX / scale, y: event.clientY / scale };
   if (wings.naturalWidth) {
-    bird.style.transform = `translate3d(${event.clientX - 12}px, ${event.clientY - 9}px, 0)`;
+    bird.style.transform = `translate3d(${point.x - 12}px, ${point.y - 9}px, 0)`;
     bird.hidden = false;
     document.documentElement.classList.add('swift-in-flight');
     clearTimeout(settleTimer);
     settleTimer = setTimeout(settleBird, 230);
   }
-  const point = { x: event.clientX, y: event.clientY };
   if (previousPoint && Math.hypot(point.x - previousPoint.x, point.y - previousPoint.y) < 6) return;
   if (previousPoint) {
     const shadow = shadows[nextShadow];
