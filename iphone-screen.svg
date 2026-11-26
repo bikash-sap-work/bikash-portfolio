@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="1056" viewBox="0 0 512 1056">
+<defs>
+  <linearGradient id="bg" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#211940"/><stop offset=".46" stop-color="#0c0e18"/><stop offset="1" stop-color="#211940"/></linearGradient>
+  <linearGradient id="glass" x1="10%" y1="8%" x2="85%" y2="90%"><stop stop-color="#0c0e18"/><stop offset=".34" stop-color="#7a3df5"/><stop offset=".53" stop-color="#ed66b0"/><stop offset=".61" stop-color="#e2c4ff"/><stop offset=".73" stop-color="#7a3df5"/><stop offset="1" stop-color="#0c0e18"/></linearGradient>
+  <linearGradient id="rim" x1="0%" y1="95%" x2="95%" y2="5%"><stop stop-color="#7a3df5" stop-opacity="0"/><stop offset=".44" stop-color="#e2c4ff"/><stop offset="1" stop-color="#ed66b0" stop-opacity=".21"/></linearGradient>
+  <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#0c0e18" stop-opacity="0"/><stop offset="1" stop-color="#0c0e18" stop-opacity=".93"/></linearGradient>
+  <radialGradient id="bloom"><stop stop-color="#ed66b0" stop-opacity=".44"/><stop offset="1" stop-color="#7a3df5" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="512" height="1056" fill="url(#bg)"/>
+<ellipse cx="350" cy="560" rx="350" ry="400" fill="url(#bloom)"/>
+<g transform="rotate(-29 260 660)">
+  <rect x="-69" y="407" width="591" height="213" rx="92" fill="url(#glass)" stroke="url(#rim)" stroke-width="3"/>
+  <rect x="-20" y="554" width="661" height="231" rx="112" fill="url(#glass)" stroke="url(#rim)" stroke-width="3" opacity=".94"/>
+  <rect x="-133" y="712" width="663" height="219" rx="105" fill="url(#glass)" stroke="url(#rim)" stroke-width="3" opacity=".78"/>
+</g>
+<rect y="761" width="512" height="295" fill="url(#fade)"/>
+<rect x="191" y="22" width="130" height="37" rx="20" fill="#080915"/><circle cx="304" cy="40" r="5" fill="#2b3148"/>
+<g fill="#fff" font-family="Arial,sans-serif">
+  <text x="47" y="53" font-size="23" font-weight="700">9:41</text>
+  <path d="M389 50h5v-5h-5zm8 0h5V41h-5zm8 0h5V37h-5z" opacity=".95"/>
+  <rect x="432" y="38" width="29" height="13" rx="3" stroke="white" fill="none"/><rect x="434" y="40" width="22" height="9" rx="2"/>
+  <text x="256" y="146" text-anchor="middle" font-size="24" letter-spacing="4">SUNDAY, NOV 22</text>
+  <text x="256" y="272" text-anchor="middle" font-size="127" font-weight="700" letter-spacing="-8">9:41</text>
+</g>
+<g fill="#ffffff21" stroke="#ffffff63"><circle cx="91" cy="952" r="31"/><circle cx="421" cy="952" r="31"/></g>
+<g fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"><path d="M84 940h14v8l-4 6v10h-6v-10l-4-6Z"/><rect x="407" y="944" width="28" height="16" rx="4"/><circle cx="421" cy="952" r="4"/></g>
+<rect x="184" y="1029" width="144" height="6" rx="3" fill="#fff" opacity=".91"/>
+</svg>
