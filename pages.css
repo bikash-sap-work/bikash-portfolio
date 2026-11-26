@@ -187,12 +187,27 @@ header.landing-header {
   .landing-section { scroll-margin-top: 106px; }
 }
 
-.story-intro .story-art { margin-top: 0; width: 100%; }
+.story-intro .story-art {
+  width: min(100%, 740px);
+  justify-self: end;
+  margin: 0 0 clamp(22px, 3vw, 44px);
+  mask-image:
+    radial-gradient(ellipse 57% 62% at 50% 50%, #000 56%, #000e 68%, #0008 78%, #0003 86%, transparent 92%),
+    linear-gradient(to bottom, transparent, #000 12% 84%, transparent);
+  mask-composite: intersect;
+}
+/* Blend the artwork with the shared page backdrop instead of its rectangular matte. */
+.portfolio-flow .story-page { isolation: auto; }
+.story-intro .story-art-dark { mix-blend-mode: screen; }
 .story-art-light, .light .story-art-dark { display: none; }
 .light .story-intro .story-art-light {
   display: block;
-  mask-image: radial-gradient(ellipse 76% 83%, #000 41%, transparent 76%);
+  mix-blend-mode: multiply;
 }
+@media (max-width: 760px) {
+  .story-intro .story-art { justify-self: center; }
+}
+
 
 .skill-art { width: clamp(48px, 6.5vw, 108px); }
 .light .skill-art { mix-blend-mode: normal; }
@@ -672,7 +687,7 @@ button.case-more {
 .education-copy > :is(.date,h2,h3,.company) { grid-column: 2; }
 .story-roadmap :is(h2,h3,p) { margin: 0; color: var(--story-ink); }
 .story-roadmap :is(h2,h3) { font-size: clamp(15px, 1.23vw, 21px); line-height: 1.16; }
-.story-roadmap p { font-size: clamp(12px, .96vw, 15px); line-height: 1.35; }
+.story-roadmap p { font-size: calc(clamp(12px, .96vw, 15px) * 1.3); line-height: 1.35; }
 .story-roadmap .date { color: #11498e; font-weight: 750; }
 .story-roadmap .company { color: #1d4e7d; }
 .experience-path {
@@ -767,6 +782,7 @@ button.case-more {
 }
 .story-page .values .gold-card { background: var(--story-glass); color: var(--story-ink); border-color: white; border-radius: 14px; box-shadow: var(--story-shadow); }
 .story-page .values .gold-card :is(h3,h4) { color: var(--story-ink); }
+.story-page .values .gold-card p { font-size: calc(clamp(15px, 1.13vw, 20px) * 1.3); }
 .story-page .values .symbol { color: var(--story-blue); border-color: #e8f5ff; background: #e6f3ff; }
 @media (max-width: 900px) {
   .story-roadmap { grid-template-columns: 1fr; }
@@ -927,7 +943,7 @@ button.case-more {
   text-align: center;
 }
 .story-roadmap .experience-heading :is(h2,h3) { font-size: clamp(18px, 1.45vw, 24px); }
-.story-roadmap .experience-heading p { font-size: clamp(14px, 1.1vw, 17px); }
+.story-roadmap .experience-heading p { font-size: calc(clamp(14px, 1.1vw, 17px) * 1.3); }
 .experience-details {
   display: grid;
   grid-template-rows: 0fr;
@@ -946,7 +962,7 @@ button.case-more {
   padding: 12px 4px 16px 1.15em;
   border-top: 1px solid color-mix(in srgb, var(--story-blue) 28%, transparent);
 }
-.experience-details li { font-size: clamp(14px, 1.12vw, 17px); line-height: 1.4; }
+.story-page .experience-details li { font-size: calc(clamp(14px, 1.12vw, 17px) * 1.3); line-height: 1.4; }
 .experience-details li + li { margin-top: .39em; }
 .story-page .values .gold-card :is(h3,h4) {
   font: italic 700 clamp(19px, 1.52vw, 25px)/1.12 Georgia, "Times New Roman", serif;
@@ -1596,4 +1612,55 @@ button.case-more:is(:hover, :focus-visible) {
 @keyframes portfolio-ambient-motion {
   from { transform: translate3d(-12%, 6%, 0) rotate(-8deg); }
   to { transform: translate3d(12%, -6%, 0) rotate(8deg); }
+}
+
+:root { scrollbar-width: none; }
+:root::-webkit-scrollbar { display: none; }
+
+.portfolio-landing .intro .actions { gap: 12px; }
+.portfolio-landing .actions a {
+  min-height: 48px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px clamp(12px, 1.4vw, 22px);
+  border-radius: 14px;
+  font-weight: 650;
+}
+.portfolio-landing .actions a:not(.primary) {
+  color: #fff1da;
+  border-color: #d5a56580;
+  background: linear-gradient(145deg, #332619, #1a1510);
+  box-shadow: inset 0 1px #ffdc9e24;
+}
+.portfolio-landing .actions .primary {
+  border-color: #ffd98b;
+  background: linear-gradient(135deg, #ffe49d, #eda92d);
+  box-shadow: 0 6px 20px #e99a2d35, inset 0 1px #fff6c9;
+}
+.portfolio-landing .actions a:hover { text-decoration: none; }
+.portfolio-landing .actions svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 6px;
+  border-radius: 8px;
+  background: #ffde9b1c;
+}
+.portfolio-landing .actions .primary svg { background: #4e2e311a; }
+.light .portfolio-landing .actions .primary {
+  border-color: #3283df;
+  background: linear-gradient(135deg, #1f83d6, #0754b9);
+  box-shadow: 0 6px 20px #3772b354, inset 0 1px #ffffff45;
+}
+.light .portfolio-landing .actions a:not(.primary) {
+  color: #173951;
+  border-color: #83a9d4;
+  background: linear-gradient(145deg, #fff, #eaf4ff);
+  box-shadow: inset 0 1px #fff;
+}
+.light .portfolio-landing .actions svg { background: #3985dc1a; }
+.light .portfolio-landing .actions .primary svg { background: #fff2; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-landing .actions a { transition: none; }
+  .portfolio-landing .actions a:hover { transform: none; }
 }
